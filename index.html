@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Configuration Tarifaire</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Générateur de Configuration Tarifaire</h1>
+            <p class="app-description">Créez votre fichier de configuration JSON à partir d'un CSV et de paramètres personnalisés</p>
+        </header>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="step-indicator">
+            <div class="step active" id="step1-indicator">
+                <div class="step-number">1</div>
+                <div>Importer CSV</div>
+            </div>
+            <div class="step" id="step2-indicator">
+                <div class="step-number">2</div>
+                <div>Commissions & Remises</div>
+            </div>
+            <div class="step" id="step3-indicator">
+                <div class="step-number">3</div>
+                <div>Catégories de chambres</div>
+            </div>
+            <div class="step" id="step4-indicator">
+                <div class="step-number">4</div>
+                <div>Générer JSON</div>
+            </div>
+        </div>
+        
+        <div id="step1-content" class="card">
+            <h2 class="card-title">Étape 1: Importation du fichier CSV</h2>
+            
+            <div class="file-upload" id="csv-drop-area">
+                <i>📁</i>
+                <p>Glissez-déposez votre fichier CSV ici ou cliquez pour parcourir</p>
+                <input type="file" id="csv-file" class="file-input" accept=".csv">
+            </div>
+            
+            <div id="file-info" class="hidden">
+                <p>Fichier importé: <span id="file-name"></span></p>
+                <p>Nombre de partenaires détectés: <span id="partners-count"></span></p>
+            </div>
+            
+            <div class="form-group">
+                <button id="next-to-step2" class="btn btn-primary" disabled>Suivant</button>
+            </div>
+        </div>
+        
+        <div id="step2-content" class="card hidden">
+            <h2 class="card-title">Étape 2: Configuration des commissions et remises par défaut</h2>
+            <p>Définissez les taux de commission et les remises par défaut pour chaque partenaire. Les partenaires sans case de saisie sont considérés comme ayant une commission nulle.</p>
+            
+            <div id="commission-container">
+                <table class="commission-table">
+                    <thead>
+                        <tr>
+                            <th>Partenaire</th>
+                            <th>Commission (%)</th>
+                            <th>Activer Remise</th>
+                            <th>Remise (%)</th>
+                            <th>Exclure si le plan contient (séparés par virgule)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="commission-table-body">
+                        <!-- Les données seront ajoutées dynamiquement -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="form-group" style="margin-top: 20px;">
+                <button id="prev-to-step1" class="btn">Précédent</button>
+                <button id="next-to-step3" class="btn btn-primary">Suivant</button>
+            </div>
+        </div>
+        
+        <div id="step3-content" class="card hidden">
+            <h2 class="card-title">Étape 3: Configuration des catégories de chambres</h2>
+            <p>Ajoutez les catégories de chambres à inclure dans la configuration:</p>
+            
+            <div class="form-group">
+                <label for="new-room">Nouvelle catégorie de chambre:</label>
+                <div class="add-room-form">
+                    <input type="text" id="new-room" class="add-room-input" placeholder="Ex: Double Classique">
+                    <button id="add-room" class="btn btn-primary">Ajouter</button>
+                </div>
+            </div>
+            
+            <div id="rooms-container">
+                <h3>Catégories ajoutées:</h3>
+                <ul id="room-list" class="room-list">
+                    <!-- Les chambres seront ajoutées dynamiquement -->
+                </ul>
+            </div>
+            
+            <div class="form-group" style="margin-top: 20px;">
+                <button id="prev-to-step2" class="btn">Précédent</button>
+                <button id="next-to-step4" class="btn btn-primary">Suivant</button>
+            </div>
+        </div>
+        
+        <div id="step4-content" class="card hidden">
+            <h2 class="card-title">Étape 4: Génération du fichier JSON</h2>
+            <p>Vérifiez la configuration et générez le fichier JSON:</p>
+            
+            <div id="json-preview" class="json-preview">
+                <!-- L'aperçu JSON sera affiché ici -->
+            </div>
+            
+            <div class="form-group" style="margin-top: 20px;">
+                <button id="prev-to-step3" class="btn">Précédent</button>
+                <button id="download-json" class="btn btn-success">Télécharger le JSON</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>```
